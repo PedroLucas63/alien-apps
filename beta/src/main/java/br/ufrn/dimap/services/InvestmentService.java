@@ -1,5 +1,6 @@
 package br.ufrn.dimap.services;
 
+import br.ufrn.dimap.annotations.dependency_injection.Eternal;
 import br.ufrn.dimap.dtos.InvestmentRequest;
 import br.ufrn.dimap.dtos.InvestmentResponse;
 import br.ufrn.dimap.models.Result;
@@ -8,6 +9,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 
+@Eternal
 public class InvestmentService implements IInvestmentService {
 
     private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);

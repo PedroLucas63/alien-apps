@@ -6,19 +6,14 @@ import br.ufrn.dimap.transport.UdpBeamProtocol;
 
 public class Main {
     public static void main(String[] args) {
-        var appBuilder = new AlienAppBuilder();
+        var appBuilder = new AlienAppBuilder(Main.class);
 
         appBuilder.addModule(new ServiceDiscoveryServerModule());
-
-        int port = appBuilder.getConfiguration().tryGet("PORT")
-                .map(value -> Integer.parseInt(value.trim()))
-                .orElse(5000);
-        appBuilder.useProtocol(dispatcher -> new UdpBeamProtocol(dispatcher, port));
+        appBuilder.useProtocol(UdpBeamProtocol.getFactory());
 
         var app = appBuilder.build();
+        String port = appBuilder.getConfiguration().tryGet("PORT").orElse("5000");
         System.out.println("ServiceDiscovery (UDP) rodando na porta " + port + "...");
-
-        Runtime.getRuntime().addShutdownHook(new Thread(app::stop));
         app.start();
     }
 }

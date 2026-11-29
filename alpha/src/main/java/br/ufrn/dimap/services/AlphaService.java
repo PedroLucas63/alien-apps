@@ -107,7 +107,7 @@ public class AlphaService implements IAlphaService {
                     .map(f -> new UserFileMetadata(
                             f.getName(),
                             f.length(),
-                            Instant.ofEpochMilli(f.lastModified())
+                            Instant.ofEpochMilli(f.lastModified()).toString()
                     ))
                     .sorted(Comparator.comparing(UserFileMetadata::fileName, String.CASE_INSENSITIVE_ORDER))
                     .toList();
@@ -174,7 +174,7 @@ public class AlphaService implements IAlphaService {
         UserFileMetadata metadata = new UserFileMetadata(
                 saved.getName(),
                 saved.length(),
-                Instant.ofEpochMilli(saved.lastModified())
+                Instant.ofEpochMilli(saved.lastModified()).toString()
         );
         return Result.of(metadata, overwrite ? 200 : 201);
     }
