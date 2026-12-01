@@ -35,8 +35,12 @@ public class InvestmentController {
 
     private HttpResponse executeCalculation(InvestmentRequest request) {
         Result<InvestmentResponse> result = investmentService.calculate(request);
-        return result.isSuccess()
-                ? responseFactory.ok(result.getValue())
-                : responseFactory.badRequest(result.getMessage());
+
+        if (result.isSuccess()) {
+            System.out.println(result.getValue());
+            return responseFactory.ok(result.getValue());
+        }
+
+        return responseFactory.badRequest(result.getMessage());
     }
 }
