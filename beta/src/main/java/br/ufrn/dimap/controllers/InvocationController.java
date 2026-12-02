@@ -7,6 +7,7 @@ import br.ufrn.dimap.annotations.invocation.ResultCallback;
 import br.ufrn.dimap.annotations.invocation.SyncWithServer;
 import br.ufrn.dimap.annotations.routing.Controller;
 import br.ufrn.dimap.annotations.routing.MapGet;
+import br.ufrn.dimap.annotations.routing.MapPost;
 
 @Controller("invocation")
 public class InvocationController {
@@ -31,7 +32,7 @@ public class InvocationController {
     }
 
     @PollObject
-    @MapGet("/poll-object")
+    @MapPost("/poll-object")
     public Object syncWithServer(@Body Object body) {
         try {
             Thread.sleep(10000);
@@ -43,7 +44,7 @@ public class InvocationController {
     }
 
     @ResultCallback
-    @MapGet("/result-callback")
+    @MapPost("/result-callback")
     public Object resultCallback(@Body Object body) {
         try {
             Thread.sleep(10000);
